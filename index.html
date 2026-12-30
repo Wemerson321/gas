@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavio Gás e Água | Entrega de gás</title>
+<meta name="description" content="Site de demonstração de uma distribuidora de gás e água, com pedido pronto para o WhatsApp.">
+<meta name="theme-color" content="#0a3733">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url(barlow-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(barlowcondensed-700.woff2) format("woff2")}
+:root{--deep:#0a3733;--green:#0f5b55;--ink:#0d2624;--soft:#4c625f;--line:#cfd9d5;--paper:#fff;--tile:#eaf0ed;--gas:#f3a81c;--gas-d:#d98d00;--red:#b3261e;--r:6px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 17px/1.55 Barlow,Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,58px)}
+h3{font-size:27px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gas);outline-offset:3px}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+.demo{background:var(--ink);color:#dfe9e6;text-align:center;font-size:14px;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;border-radius:var(--r);background:var(--gas);color:#1d1400;font-weight:700;font-size:18px;text-decoration:none;transition:background .15s}
+.btn:hover{background:#ffbd3d}
+.btn.line{background:var(--deep);color:#fff;box-shadow:inset 0 0 0 2px #ffffff70}
+.btn.line:hover{background:var(--green)}
+
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+header .w{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:700 31px/1 "Barlow Condensed",sans-serif;text-decoration:none;margin-right:auto}
+.logo svg{width:24px;height:32px}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;font-weight:500;padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.now{font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.now i{width:10px;height:10px;border-radius:50%;background:#7fdc8c}
+.now.off i{background:#f0a49e}
+
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero picture img{width:100%;height:clamp(560px,calc(100vh - 100px),800px);object-fit:cover;object-position:72% 100%}
+.hero .w{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding-top:clamp(48px,9vh,96px)}
+h1{font-size:clamp(56px,8.2vw,118px);line-height:.88;max-width:7.6em}
+.hero p{font-size:20px;max-width:25em;margin:24px 0 28px;color:#e4eeeb}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+.shop{padding:88px 0 96px}
+.shop>.w{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:56px;align-items:start}
+.lead{color:var(--soft);margin:14px 0 30px;max-width:36em}
+.item{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:26px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.pic{height:150px;background:var(--tile);border-radius:var(--r);display:grid;place-items:center;padding:10px}
+.pic img{max-height:130px;width:auto;filter:drop-shadow(0 6px 5px #0d262440)}
+.item p{color:var(--soft);margin:6px 0 8px}
+.price{font-size:25px}
+.qty{display:flex;align-items:center;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.qty button{width:46px;height:46px;border:0;background:none;font-size:25px;line-height:1}
+.qty button:hover{background:var(--tile)}
+.qty output{width:32px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.has .qty{background:var(--gas)}
+.has .qty button:hover{background:var(--gas-d)}
+
+.order{position:sticky;top:92px;background:var(--deep);color:#fff;border-radius:10px;padding:26px}
+.order h2{font-size:34px;margin-bottom:14px}
+.order ul{list-style:none;padding:0}
+.order li,.sum{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-variant-numeric:tabular-nums}
+.empty{color:#bdd0cc;padding:4px 0 8px}
+.order label,.calc label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.order select,.order input{width:100%;min-height:48px;padding:10px 12px;border:0;border-radius:var(--r);background:#fff;color:var(--ink)}
+.sum{border-top:1px solid #ffffff3a;margin-top:18px;padding-top:12px}
+.sum.tot{border:0;margin:0;padding-top:0;font-size:22px;font-weight:700}
+.order .btn{width:100%;margin-top:14px}
+.msg{min-height:1.5em;margin-top:10px;color:#ffd58a;font-size:15px}
+
+.calc{background:var(--gas)}
+.calc .w{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-block:76px}
+.calc p{max-width:31em;margin-top:16px}
+.calc label{font-size:18px;display:flex;justify-content:space-between;margin-top:0}
+.calc label+input{margin-bottom:24px}
+.calc input{width:100%;height:32px;accent-color:var(--deep)}
+.days{font-size:clamp(92px,14vw,184px);line-height:.82}
+.days small{font-size:.34em;margin-left:.12em}
+.calc .note{font-size:15px;margin-top:18px}
+
+.area{padding:92px 0}
+.area .w{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:14px 8px 14px 0;border-bottom:1px solid var(--line)}
+th{font-size:15px;color:var(--soft);font-weight:600}
+td:first-child{font-weight:600;font-size:19px}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right;padding-right:0}
+.hours{margin-top:28px;padding-top:20px;border-top:3px solid var(--ink)}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+
+.safe{background:var(--deep);color:#fff;padding:88px 0}
+.safe .w{display:grid;grid-template-columns:7fr 5fr;gap:64px}
+.steps{padding:0;list-style:none;counter-reset:s;margin-top:30px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding:18px 0;border-top:1px solid #ffffff30}
+.steps li::before{content:counter(s);font:700 40px/1 "Barlow Condensed",sans-serif;color:var(--gas)}
+.steps b{display:block;font-size:19px}
+.steps span{color:#cfdfdb}
+.leak{background:#fff;color:var(--ink);border-radius:10px;padding:30px;align-self:start}
+.leak h3{color:var(--red);font-size:34px}
+.leak ul{padding-left:20px;margin:16px 0}
+.leak li{margin:8px 0}
+.leak strong{font-size:19px}
+
+footer{background:var(--ink);color:#c8d6d3;padding:34px 0;font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+
+.bar{display:none}
+dialog{margin:auto;border:0;border-radius:10px;padding:28px;width:min(480px,100% - 32px);color:var(--ink)}
+dialog::backdrop{background:#0d2624b8}
+dialog h2{font-size:36px}
+dialog p{margin:8px 0 14px;color:var(--soft)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#dcf5d6;border-radius:var(--r);padding:16px;max-height:44vh;overflow:auto}
+.dl{display:flex;gap:10px;margin-top:18px}
+.dl .btn{flex:1}
+.dl .alt{background:var(--tile)}
+
+@media(max-width:980px){
+ nav{display:none}
+ .shop>.w,.calc .w,.area .w,.safe .w{grid-template-columns:minmax(0,1fr);gap:40px}
+ .order{position:static}
+}
+@media(max-width:700px){
+ body{padding-bottom:72px}
+ .hero picture img{height:auto;aspect-ratio:11/10;object-position:50% 50%}
+ .hero .w{position:static;padding:44px 0 6px}
+ .hero p{font-size:18px;margin:18px 0 22px}
+ .acts,.acts .btn{width:100%}
+ .shop{padding:56px 0}.area,.safe{padding:60px 0}.calc .w{padding-block:56px}
+ .item{grid-template-columns:96px minmax(0,1fr);gap:8px 16px}
+ .pic{height:124px;grid-row:span 2;align-self:start}.pic img{max-height:104px}
+ .item p{font-size:16px}
+ .qty{justify-self:start}
+ .bar{position:fixed;inset:auto 0 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--ink);color:#fff;padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+ .bar .btn{min-height:48px;padding:8px 20px}
+ .bar span{font-weight:700;font-variant-numeric:tabular-nums}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Site de demonstração. A empresa, os preços e os bairros são inventados.</div>
+
+<header><div class="w">
+ <a class="logo" href="#topo"><svg viewBox="0 0 24 32" aria-hidden="true"><path fill="#f3a81c" d="M13 0c2 7 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 4 5 1-5 1-9 4-14Z"/><path fill="#0a3733" d="M12 17c1 4 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9Z"/></svg>Pavio</a>
+ <nav aria-label="Principal"><a href="#pedido">Produtos</a><a href="#duracao">Quanto dura</a><a href="#entrega">Entrega</a><a href="#seguranca">Segurança</a></nav>
+ <span class="now" id="now"><i></i><span></span></span>
+</div></header>
+
+<main id="topo">
+<section class="hero">
+ <div class="w">
+  <h1>Acabou o gás no meio do almoço?</h1>
+  <p>Monte o pedido aqui e mande pelo WhatsApp. No Centro, o botijão chega em cerca de 25 minutos, já instalado e testado.</p>
+  <div class="acts"><a class="btn" href="#pedido">Pedir gás agora</a><a class="btn line" href="#entrega">Ver se entrega no meu bairro</a></div>
+ </div>
+ <picture><source media="(max-width:700px)" srcset="movel.webp"><img src="hero.webp" width="2000" height="1125" alt="Botijões de gás amarelos de 5 e 13 quilos e um galão de água em um piso xadrez" fetchpriority="high"></picture>
+</section>
+
+<section class="shop" id="pedido"><div class="w">
+ <div>
+  <h2>O que está faltando aí?</h2>
+  <p class="lead">Os preços são para troca: você entrega o vasilhame vazio e recebe o cheio.</p>
+  <div id="items"></div>
+ </div>
+ <form class="order" id="order" novalidate>
+  <h2>Seu pedido</h2>
+  <ul id="lines"></ul>
+  <label for="bairro">Bairro</label>
+  <select id="bairro"><option value="">Escolha o bairro</option></select>
+  <label for="rua">Rua e número</label>
+  <input id="rua" autocomplete="off" placeholder="Rua das Acácias, 120">
+  <label for="pag">Pagamento na entrega</label>
+  <select id="pag"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select>
+  <div id="trocoBox" hidden><label for="troco">Troco para quanto?</label><input id="troco" inputmode="numeric" autocomplete="off" placeholder="200"></div>
+  <div class="sum"><span>Entrega</span><span id="fee">a definir</span></div>
+  <div class="sum tot"><span>Total</span><span id="total">R$ 0,00</span></div>
+  <button class="btn">Montar mensagem</button>
+  <p class="msg" id="msg" role="status"></p>
+ </form>
+</div></section>
+
+<section class="calc" id="duracao"><div class="w">
+ <div>
+  <h2>Quanto dura o seu botijão?</h2>
+  <p>Ajuste conforme a rotina da sua casa e tenha uma ideia de quando pedir o próximo, antes de o fogo apagar.</p>
+  <div style="margin-top:32px">
+   <label for="horas"><span>Tempo de fogão por dia</span><span id="horasV"></span></label>
+   <input type="range" id="horas" min="0.5" max="6" step="0.5" value="2">
+   <label for="bocas"><span>Bocas acesas ao mesmo tempo</span><span id="bocasV"></span></label>
+   <input type="range" id="bocas" min="1" max="4" step="1" value="1">
+  </div>
+ </div>
+ <div>
+  <div class="days num"><span id="dias"></span><small>dias</small></div>
+  <p id="quando" aria-live="polite"></p>
+  <p class="note">Estimativa para o botijão de 13 kg, com gasto médio de 200 g por hora em cada boca. O forno gasta mais.</p>
+ </div>
+</div></section>
+
+<section class="area" id="entrega"><div class="w">
+ <div>
+  <h2>Onde a gente entrega</h2>
+  <div class="hours">
+   <div><span>Segunda a sábado</span><b>7h às 20h</b></div>
+   <div><span>Domingo e feriado</span><b>8h às 13h</b></div>
+  </div>
+ </div>
+ <table><thead><tr><th>Bairro</th><th>Tempo médio</th><th>Taxa</th></tr></thead><tbody id="areas"></tbody></table>
+</div></section>
+
+<section class="safe" id="seguranca"><div class="w">
+ <div>
+  <h2>Trocou o botijão? Confira.</h2>
+  <ol class="steps">
+   <li><div><b>Feche tudo antes</b><span>Desligue os botões do fogão e o registro. Nada de fogo aceso por perto.</span></div></li>
+   <li><div><b>Rosqueie com a mão</b><span>Não use ferramenta para apertar o regulador, porque ela pode estragar a vedação.</span></div></li>
+   <li><div><b>Passe espuma de sabão</b><span>Se formar bolhas na conexão, está vazando. Nunca teste com fósforo ou isqueiro.</span></div></li>
+   <li><div><b>Olhe a validade</b><span>A mangueira e o regulador têm data gravada. Venceu, troque.</span></div></li>
+  </ol>
+ </div>
+ <aside class="leak">
+  <h3>Sentiu cheiro de gás?</h3>
+  <ul><li>Feche o registro, se der para fazer isso com segurança.</li><li>Abra portas e janelas.</li><li>Não acenda nem apague luzes e não mexa em tomadas.</li><li>Tire todo mundo de casa e ligue do lado de fora.</li></ul>
+  <strong>Bombeiros: <a href="tel:193">193</a></strong>
+ </aside>
+</div></section>
+</main>
+
+<footer><div class="w"><span>Pavio Gás e Água, empresa inventada para demonstração</span></div></footer>
+
+<div class="bar"><span id="barT">Nenhum item</span><a class="btn" href="#order">Ver pedido</a></div>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+ <h2 id="dlgT">Mensagem pronta</h2>
+ <p>No site de verdade, este botão abriria o WhatsApp da loja com o texto preenchido.</p>
+ <pre id="texto"></pre>
+ <div class="dl"><button class="btn" id="copy">Copiar mensagem</button><button class="btn alt" id="close">Voltar</button></div>
+</dialog>
+
+<script>
+const PRODUCTS = [
+ { id: 'p13', name: 'Botijão 13 kg', text: 'O de cozinha, para casa e apartamento.', price: 115 },
+ { id: 'galao', name: 'Água mineral 20 L', text: 'Galão lacrado, dentro da validade.', price: 14 },
+ { id: 'p5', name: 'Botijão 5 kg', text: 'Leve, para acampamento, pesca e barraca.', price: 68 },
+ { id: 'p45', name: 'Cilindro 45 kg', text: 'Para restaurante, padaria e condomínio.', price: 430 },
+ { id: 'kit', name: 'Mangueira e regulador', text: 'Kit novo, com duas abraçadeiras.', price: 59 },
+];
+const AREAS = [['Centro', 25, 0], ['Vila Nova', 30, 0], ['Alto da Estação', 35, 4], ['Jardim das Acácias', 40, 5], ['Beira-Rio', 45, 6], ['Sítios e chácaras', 70, 12]];
+const $ = id => document.getElementById(id);
+const money = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const cart = {};
+
+for (const p of PRODUCTS) {
+  const row = document.createElement('article');
+  row.className = 'item';
+  row.innerHTML = `<div class="pic"><img src="${p.id}.webp" alt="" loading="lazy"></div><div><h3>${p.name}</h3><p>${p.text}</p><span class="price num">${money(p.price)}</span></div>
+  <div class="qty"><button type="button" aria-label="Tirar ${p.name}">−</button><output aria-label="Quantidade de ${p.name}">0</output><button type="button" aria-label="Adicionar ${p.name}">+</button></div>`;
+  const [less, more] = row.querySelectorAll('button');
+  const change = d => {
+    cart[p.id] = Math.min(20, Math.max(0, (cart[p.id] || 0) + d));
+    row.querySelector('output').textContent = cart[p.id];
+    row.classList.toggle('has', cart[p.id] > 0);
+    draw();
+  };
+  less.onclick = () => change(-1);
+  more.onclick = () => change(1);
+  $('items').append(row);
+}
+for (const [name, time, fee] of AREAS) {
+  $('bairro').add(new Option(name, name));
+  $('areas').insertRow().innerHTML = `<td>${name}</td><td>${time} min</td><td>${fee ? money(fee) : 'Grátis'}</td>`;
+}
+
+const chosen = () => PRODUCTS.filter(p => cart[p.id]);
+const area = () => AREAS.find(a => a[0] === $('bairro').value);
+const subtotal = () => chosen().reduce((s, p) => s + p.price * cart[p.id], 0);
+const total = () => subtotal() + (chosen().length && area() ? area()[2] : 0);
+
+function draw() {
+  const list = chosen(), a = area(), count = list.reduce((s, p) => s + cart[p.id], 0);
+  $('lines').innerHTML = list.length ? list.map(p => `<li><span>${cart[p.id]} × ${p.name}</span><span>${money(p.price * cart[p.id])}</span></li>`).join('') : '<li class="empty">Escolha um produto para começar.</li>';
+  $('fee').textContent = a ? (a[2] ? money(a[2]) : 'Grátis') + `, ${a[1]} min` : 'a definir';
+  $('total').textContent = money(total());
+  $('barT').textContent = count ? `${count} ${count > 1 ? 'itens' : 'item'}, ${money(total())}` : 'Nenhum item';
+  $('trocoBox').hidden = $('pag').value !== 'Dinheiro';
+  $('msg').textContent = '';
+}
+$('bairro').onchange = $('pag').onchange = draw;
+
+$('order').onsubmit = e => {
+  e.preventDefault();
+  const stop = (text, el) => { $('msg').textContent = text; if (el) el.focus(); };
+  if (!chosen().length) return stop('Adicione pelo menos um produto.');
+  if (!area()) return stop('Escolha o bairro da entrega.', $('bairro'));
+  if (!$('rua').value.trim()) return stop('Escreva a rua e o número.', $('rua'));
+  let pay = $('pag').value;
+  if (pay === 'Dinheiro' && $('troco').value.trim()) {
+    const bill = parseFloat($('troco').value.replace(/[^\d,]/g, '').replace(',', '.'));
+    if (!(bill >= total())) return stop('O valor para troco precisa ser maior que o total.', $('troco'));
+    pay += `, troco para ${money(bill)}`;
+  }
+  $('texto').textContent = ['Olá! Quero fazer um pedido:', '', ...chosen().map(p => `${cart[p.id]} x ${p.name}: ${money(p.price * cart[p.id])}`), `Entrega: ${area()[2] ? money(area()[2]) : 'grátis'}`, `Total: ${money(total())}`, '', `Endereço: ${$('rua').value.trim()}, ${area()[0]}`, `Pagamento: ${pay}`].join('\n');
+  $('copy').textContent = 'Copiar mensagem';
+  $('dlg').showModal();
+};
+$('close').onclick = () => $('dlg').close();
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('texto').textContent); $('copy').textContent = 'Copiada!'; }
+  catch { getSelection().selectAllChildren($('texto')); $('copy').textContent = 'Texto selecionado'; }
+};
+
+function last() {
+  const h = +$('horas').value, b = +$('bocas').value, days = Math.round(13 / (0.2 * h * b));
+  $('horasV').textContent = h < 1 ? '30 min' : `${Math.floor(h)}h${h % 1 ? '30' : ''}`;
+  $('bocasV').textContent = b;
+  $('dias').textContent = days;
+  const when = new Date(); when.setDate(when.getDate() + Math.max(0, days - 3));
+  $('quando').textContent = `Trocando hoje, vale pedir o próximo por volta de ${when.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}.`;
+}
+$('horas').oninput = $('bocas').oninput = last;
+
+function open() {
+  const d = new Date(), h = d.getHours(), sunday = d.getDay() === 0, [from, to] = sunday ? [8, 13] : [7, 20], on = h >= from && h < to;
+  $('now').className = on ? 'now' : 'now off';
+  let text = `Aberto até ${to}h`;
+  if (!on) text = h < from ? `Abre hoje às ${from}h` : `Abre amanhã às ${d.getDay() === 6 ? 8 : 7}h`;
+  $('now').lastElementChild.textContent = text;
+}
+draw(); last(); open(); setInterval(open, 60000);
+</script>
+</body>
+</html>
